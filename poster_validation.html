@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validating User Understanding and Interest in My Startup</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-deep:   #1A7A6B;
+    --teal-mid:    #2AAFA0;
+    --teal-light:  #7FD4CC;
+    --teal-pale:   #D0EFEC;
+    --teal-faint:  #EAF7F5;
+    --bg:          #F8FAFB;
+    --surface:     #FFFFFF;
+    --muted-bg:    #F1F5F6;
+    --text-dark:   #1A1F2E;
+    --text-mid:    #3D4858;
+    --text-soft:   #6B7A8D;
+    --text-faint:  #9AAABB;
+    --border:      rgba(26,122,107,0.12);
+    --border-soft: rgba(26,122,107,0.07);
+    --shadow-card: 0 2px 24px rgba(26,122,107,0.08), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-lift: 0 8px 40px rgba(26,122,107,0.13), 0 2px 8px rgba(0,0,0,0.06);
+    --radius-card: 14px;
+    --radius-inner: 9px;
+    --radius-pill: 100px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    font-size: 13px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .poster {
+    width: 1100px;
+    margin: 40px auto;
+    padding: 0 0 60px;
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: 0 4px 32px rgba(26,31,46,0.07);
+    border: 1px solid var(--border-soft);
+  }
+
+  /* ── BACKGROUND SHAPES ─────────────────────────────── */
+  .bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 0;
+    z-index: 0;
+  }
+  .bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.045;
+  }
+  .bg-s1 { width: 620px; height: 620px; top: -160px; right: -160px; background: radial-gradient(circle, var(--teal-mid), var(--teal-deep)); }
+  .bg-s2 { width: 400px; height: 400px; bottom: 200px; left: -120px; background: radial-gradient(circle, var(--teal-light), transparent); }
+  .bg-s3 { width: 280px; height: 280px; top: 55%; right: 60px; background: var(--teal-light); opacity: 0.03; }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .header {
+    position: relative;
+    z-index: 1;
+    padding: 44px 60px 32px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .header-left { display: flex; align-items: flex-start; gap: 28px; flex: 1; }
+  .logo-wrap {
+    flex-shrink: 0;
+    width: 132px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+  .logo-wrap img {
+    width: 124px;
+    height: 92px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    opacity: 1;
+  }
+
+  .header-text { flex: 1; }
+  .tag-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    background: var(--teal-pale);
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 14px;
+  }
+  .tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-mid); }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: var(--teal-deep); }
+  .subtitle-author {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-soft);
+    letter-spacing: 0.01em;
+  }
+  .subtitle-author strong { font-weight: 500; color: var(--text-mid); }
+
+  .header-meta {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding-top: 8px;
+  }
+  .trait-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    max-width: 280px;
+  }
+  .trait-pill {
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid;
+    letter-spacing: 0.01em;
+  }
+  .tp-1 { background: #EAF7F5; color: #1A7A6B; border-color: #A8DDD7; }
+  .tp-2 { background: #E8F4F7; color: #1A5F7A; border-color: #A8D0DD; }
+  .tp-3 { background: #EDF4F0; color: #266B52; border-color: #A8D4BF; }
+  .tp-5 { background: #EAF1F7; color: #1A4F7A; border-color: #A8C8DC; }
+  .trait-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  /* ── DIVIDER ─────────────────────────────────────────── */
+  .header-divider {
+    margin: 0 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--teal-pale), var(--border-soft) 50%, transparent);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── INTRO ───────────────────────────────────────────── */
+  .intro-section {
+    position: relative;
+    z-index: 1;
+    margin: 36px 60px 0;
+    padding: 36px 44px;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 44px;
+    align-items: center;
+  }
+
+  /* 3D layered border accent */
+  .intro-section::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--radius-card) + 1px);
+    background: linear-gradient(135deg, var(--teal-mid) 0%, transparent 60%);
+    opacity: 0.08;
+    z-index: -1;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--teal-mid);
+    border-radius: 1px;
+  }
+
+  h2.intro-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .intro-body {
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: var(--text-mid);
+  }
+  .intro-stats {
+    display: flex;
+    gap: 0;
+    margin: 18px 0 16px;
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    border: 1px solid var(--teal-pale);
+  }
+  .intro-stat {
+    flex: 1;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: var(--teal-faint);
+    border-right: 1px solid var(--teal-pale);
+    text-align: center;
+  }
+  .intro-stat:last-child { border-right: none; }
+  .intro-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--teal-deep);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .intro-stat-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal-mid);
+    line-height: 1.3;
+  }
+
+  .app-context {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: var(--radius-inner);
+    background: var(--teal-faint);
+    border: 1px solid var(--teal-pale);
+  }
+  .app-context-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    margin-bottom: 8px;
+  }
+  .app-context-text {
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--teal-deep);
+  }
+
+  .challenge-box {
+    background: var(--muted-bg);
+    border-radius: var(--radius-inner);
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal-mid);
+    position: relative;
+  }
+  .challenge-box::before {
+    content: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--teal-pale);
+    position: absolute;
+    top: 6px;
+    left: 14px;
+  }
+  .challenge-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 10px;
+    padding-left: 0;
+  }
+  .challenge-text {
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FLOW INDICATOR ─────────────────────────────────── */
+  .flow-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 28px 60px 0;
+    padding: 14px 0;
+  }
+  .flow-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .flow-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(26,122,107,0.22);
+  }
+  .fc-1 { background: linear-gradient(135deg, #62BDB6, #2AAFA0); }
+  .fc-2 { background: linear-gradient(135deg, #2AAFA0, #1A907F); }
+  .fc-3 { background: linear-gradient(135deg, #1A907F, #1A7A6B); }
+  .flow-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+    text-align: center;
+    max-width: 80px;
+    line-height: 1.4;
+  }
+  .flow-arrow {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    padding-bottom: 20px;
+  }
+  .flow-arrow-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal-light), var(--teal-pale));
+    position: relative;
+  }
+  .flow-arrow-line::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid var(--teal-light);
+  }
+
+  /* ── ATTEMPTS GRID ──────────────────────────────────── */
+  .attempts-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 0 60px;
+  }
+
+  .attempt-card {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: none;
+  }
+  .attempt-card:hover { box-shadow: var(--shadow-card); }
+
+  /* 3D top edge */
+  .attempt-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+  .ac-1::before { background: linear-gradient(90deg, #7FD4CC, #2AAFA0); }
+  .ac-2::before { background: linear-gradient(90deg, #2AAFA0, #1A907F); }
+  .ac-3::before { background: linear(90deg, #1A907F, #1A7A6B); background: linear-gradient(90deg, #1A907F, #1A7A6B); }
+
+  /* Subtle inner shadow for depth */
+  .attempt-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    pointer-events: none;
+  }
+
+  .card-header {
+    padding: 0;
+    border-bottom: 1px solid var(--border-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header-band {
+    padding: 18px 20px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .ac-1 .card-header-band { background: linear-gradient(135deg, #E8F8F7 0%, #F4FCFB 100%); }
+  .ac-2 .card-header-band { background: linear-gradient(135deg, #DCF5F2 0%, #EEF9F8 100%); }
+  .ac-3 .card-header-band { background: linear-gradient(135deg, #D0EFEC 0%, #E8F7F5 100%); }
+  .badge-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    margin-top: 2px;
+  }
+  .bn-1 { background: linear-gradient(135deg, #7FD4CC, #2AAFA0); box-shadow: 0 4px 12px rgba(42,175,160,0.35); }
+  .bn-2 { background: linear-gradient(135deg, #2AAFA0, #1A907F); box-shadow: 0 4px 12px rgba(26,144,127,0.35); }
+  .bn-3 { background: linear-gradient(135deg, #1A907F, #1A7A6B); box-shadow: 0 4px 12px rgba(26,122,107,0.35); }
+  .badge-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    margin-bottom: 5px;
+    opacity: 0.8;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .field-block {
+    border-left: 2px solid var(--teal-pale);
+    padding-left: 10px;
+  }
+  .field-block:hover { border-left-color: var(--teal-light); }
+
+  .card-body {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .field-block { display: flex; flex-direction: column; gap: 4px; margin-bottom: 2px; }
+  .field-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field-label .fl-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal-mid);
+    flex-shrink: 0;
+  }
+  .field-text {
+    font-size: 11.5px;
+    line-height: 1.72;
+    color: var(--text-mid);
+  }
+
+  /* Evidence slots for real screenshots/photos */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .evidence-media {
+    border-radius: 10px;
+    background: var(--muted-bg);
+    border: 1px solid var(--border);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .evidence-media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(42,175,160,0.04), transparent);
+  }
+  .evidence-media img {
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+  .evidence-img-contain {
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #fff;
+  }
+  .evidence-media.qr-box {
+    min-height: 96px;
+  }
+  .evidence-media.qr-box img {
+    min-height: 96px;
+  }
+  .evidence-caption {
+    position: relative;
+    z-index: 1;
+    padding: 6px 10px 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--text-soft);
+    background: rgba(248,250,251,0.9);
+    border-top: 1px solid var(--border-soft);
+  }
+  .evidence-link {
+    color: var(--teal-deep);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(26,122,107,0.35);
+  }
+  .evidence-link:hover {
+    color: var(--teal-mid);
+    border-bottom-color: rgba(42,175,160,0.5);
+  }
+  .evidence-media.is-wide {
+    grid-column: span 2;
+    min-height: 150px;
+  }
+  .evidence-media.is-wide img {
+    min-height: 150px;
+  }
+  .crop-no-keyboard {
+    object-position: center top !important;
+    object-fit: cover !important;
+  }
+  .evidence-media.is-wide .crop-no-keyboard {
+    height: 255px !important;
+    min-height: 255px !important;
+  }
+  .evidence-media:not(.is-wide) .crop-no-keyboard {
+    height: 105px !important;
+    min-height: 105px !important;
+  }
+
+  /* Quote callout */
+  .quote-callout {
+    border-radius: 10px;
+    border-left: 3px solid var(--teal-light);
+    background: var(--teal-faint);
+    padding: 10px 14px;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--teal-deep);
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* Outcome / takeaway chip */
+  .takeaway-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px 7px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: white;
+    align-self: flex-start;
+  }
+  .tk-1 { background: linear-gradient(90deg, #2AAFA0, #1A907F); }
+  .tk-2 { background: linear-gradient(90deg, #1A907F, #1A7A6B); }
+  .tk-3 { background: linear-gradient(90deg, #1A7A6B, #0F5248); }
+  .takeaway-chip svg { flex-shrink: 0; }
+
+  /* ── FINAL REFLECTION ───────────────────────────────── */
+  .reflection-section {
+    position: relative;
+    z-index: 1;
+    margin: 24px 60px 0;
+    background: var(--text-dark);
+    border-radius: var(--radius-card);
+    padding: 40px 50px;
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 44px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* 3D depth rings */
+  .reflection-section::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(42,175,160,0.22), rgba(26,122,107,0.06));
+    pointer-events: none;
+  }
+  .reflection-section::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,175,160,0.1), transparent);
+    pointer-events: none;
+  }
+
+  .reflection-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reflection-label::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--teal-light);
+    border-radius: 1px;
+  }
+  .reflection-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+  .reflection-body {
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.68);
+    margin: 0 0 8px;
+  }
+  .reflection-pullquote {
+    border-left: 3px solid var(--teal-mid);
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+    background: rgba(42,175,160,0.08);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .reflection-traits {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .r-trait {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(127,212,204,0.2);
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .r-trait-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(42,175,160,0.28), rgba(26,122,107,0.18));
+    border: 1px solid rgba(127,212,204,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+  }
+  .r-trait-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .r-trait-inner { display: flex; flex-direction: column; gap: 2px; }
+  .r-trait-name {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--teal-light);
+  }
+  .r-trait-text {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.72);
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+
+  /* ── DIVIDER SEPARATOR between sections ─────────────── */
+  .section-sep {
+    margin: 0 60px 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* responsive safety */
+  @media (max-width: 1140px) {
+    .poster { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- Background shapes -->
+  <div class="bg-shapes">
+    <div class="bg-shape bg-s1"></div>
+    <div class="bg-shape bg-s2"></div>
+    <div class="bg-shape bg-s3"></div>
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-wrap">
+        <!-- Replace with your uploaded logo file -->
+        <img src="assets/logo-main-transparent.png" alt="Startup logo">
+      </div>
+      <div class="header-text">
+        <div class="tag-line"><div class="tag-dot"></div>Entrepreneurship Challenge · Enterprise Skills</div>
+        <h1>Validating <span>User Understanding</span><br>and <span>Interest</span> in a Student-Focused App</h1>
+        <p class="subtitle-author">Submitted by <strong>Alejandro Serrano Sánchez</strong></p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="trait-label">Traits Developed</div>
+      <div class="trait-cluster">
+        <span class="trait-pill tp-1">Initiative</span>
+        <span class="trait-pill tp-2">Courage</span>
+        <span class="trait-pill tp-3">Resilience</span>
+        <span class="trait-pill tp-5">Comfort with Uncertainty</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="header-divider"></div>
+
+  <!-- ── INTRODUCTION ── -->
+  <section class="intro-section">
+    <div>
+      <div class="section-label">Introduction</div>
+      <h2 class="intro-heading">Exposing an Unfinished Idea to Real Users</h2>
+      <p class="intro-body">
+        I chose this challenge because it addressed a genuine personal blind spot: as someone more comfortable with building than with communicating, exposing an unfinished product to external users was deliberately uncomfortable. At this stage of development, it was critical to determine whether people outside my immediate context could understand the app's value proposition independently — without my assistance in interpreting it. This required initiative in reaching out, courage in accepting unfiltered reactions, and a sustained willingness to treat misunderstanding as evidence rather than failure.
+      </p>
+      <div class="intro-stats">
+        <div class="intro-stat">
+          <div class="intro-stat-num">3</div>
+          <div class="intro-stat-label">Validation<br>Attempts</div>
+        </div>
+        <div class="intro-stat">
+          <div class="intro-stat-num">7+</div>
+          <div class="intro-stat-label">External<br>Contacts</div>
+        </div>
+        <div class="intro-stat">
+          <div class="intro-stat-num">3</div>
+          <div class="intro-stat-label">Feedback<br>Formats</div>
+        </div>
+        <div class="intro-stat">
+          <div class="intro-stat-num">↑</div>
+          <div class="intro-stat-label">Increasing<br>Specificity</div>
+        </div>
+      </div>
+      <div class="app-context">
+        <div class="app-context-title">About the App</div>
+        <p class="app-context-text">
+          The app targets students who struggle to maintain focus across extended study sessions. Rather than suppressing phone use, it repositions breaks as structured cognitive resets: short, game-based tasks designed to re-engage selective attention before returning to work. The design rationale draws on neuroscience research into attentional recovery, working memory, and cognitive fatigue. My interest in this space is partly rooted in prior studies in Medicine, which introduced me to the science of attention and its implications for learning — an intersection I now explore through product development.
+        </p>
+      </div>
+    </div>
+    <div class="challenge-box">
+      <div class="challenge-title">Challenge Goal</div>
+      <p class="challenge-text">
+        Test whether users with no prior context can independently understand the app's concept, flow, and value — and use each iteration of feedback to refine how that value is communicated.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FLOW INDICATOR ── -->
+  <div class="flow-row">
+    <div class="flow-item">
+      <div class="flow-circle fc-1">1</div>
+      <div class="flow-label">Voice<br>Explanation</div>
+    </div>
+    <div class="flow-arrow"><div class="flow-arrow-line"></div></div>
+    <div class="flow-item">
+      <div class="flow-circle fc-2">2</div>
+      <div class="flow-label">Structured<br>Presentation</div>
+    </div>
+    <div class="flow-arrow"><div class="flow-arrow-line"></div></div>
+    <div class="flow-item">
+      <div class="flow-circle fc-3">3</div>
+      <div class="flow-label">Live<br>Presentation</div>
+    </div>
+  </div>
+
+  <!-- ── ATTEMPTS GRID ── -->
+  <div class="attempts-grid">
+
+    <!-- ── ATTEMPT 1 ── -->
+    <div class="attempt-card ac-1">
+      <div class="card-header">
+        <div class="card-header-band">
+          <div class="badge-num bn-1">1</div>
+          <div>
+            <div class="badge-label">Informal Voice Outreach</div>
+            <div class="card-title">Low-Friction Voice Note<br>to Peers Outside My Circle</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Plan</div>
+          <div class="field-text">Send an unscripted voice note and app link to three contacts with no prior knowledge of the project. Objective: determine whether a spontaneous verbal explanation was sufficient for a first-time user to grasp the concept without additional guidance.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Action &amp; Message Sent</div>
+          <div class="field-text">Reached out via WhatsApp with an informal one-minute voice note, followed by the app link and a request for honest first impressions. No written context was provided, in order to simulate a genuine cold introduction and observe unaided comprehension.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Outcome</div>
+          <div class="field-text">Respondents recognised the problem as personally relevant and indicated early interest. However, all three asked for clearer context on the app flow, and two specifically questioned what differentiated it from simply avoiding phone use. Findings suggested latent interest but insufficient framing of the core value proposition.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Evidence</div>
+          <div class="evidence-grid">
+            <div class="evidence-media is-wide">
+              <!-- Attempt 1: chat response screenshot 2 (featured) -->
+              <img class="crop-no-keyboard" src="assets/attempt1-chat-2.png" alt="Attempt 1 user chat screenshot validating concept but questioning flow">
+              <div class="evidence-caption">User feedback: concept liked, flow still unclear</div>
+            </div>
+            <div class="evidence-media">
+              <!-- Attempt 1: chat response screenshot 1 -->
+              <img class="crop-no-keyboard" src="assets/attempt1-chat-1.png" alt="Attempt 1 user chat screenshot about concentration and need for context">
+              <div class="evidence-caption">User feedback: strong relevance, asks for more context</div>
+            </div>
+            <div class="evidence-media">
+              <!-- Attempt 1: chat response screenshot 3 -->
+              <img class="crop-no-keyboard" src="assets/attempt1-chat-3.png" alt="Attempt 1 user chat screenshot requesting clearer value differentiation">
+              <div class="evidence-caption">User feedback: differentiate value proposition more clearly</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-callout">"I like that it's not trying to block the phone but to improve focus — but I don't really understand the flow or what makes this different from just not using it."</div>
+        <div class="takeaway-chip tk-1">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Concept resonated — flow and value differentiation required more explicit framing
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ATTEMPT 2 ── -->
+    <div class="attempt-card ac-2">
+      <div class="card-header">
+        <div class="card-header-band">
+          <div class="badge-num bn-2">2</div>
+          <div>
+            <div class="badge-label">Structured Deck — Professional Contacts</div>
+            <div class="card-title">Structured Presentation<br>to Experienced Contacts</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Plan</div>
+          <div class="field-text">Address the structural gap identified in Attempt 1 by sending a formal presentation deck to experienced contacts, with the objective of obtaining strategic feedback on positioning, product direction, and pre-launch priorities — rather than general impressions.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Action &amp; Message Sent</div>
+          <div class="field-text">Distributed the presentation deck via email and WhatsApp to professional contacts, with targeted questions on differentiation, value clarity, and execution readiness. <a class="evidence-link" href="assets/THRYV-presentation.pdf" target="_blank" rel="noopener">View shared deck (PDF) →</a></div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Outcome</div>
+          <div class="field-text">Feedback was considerably more specific than in Attempt 1. Contacts provided concrete recommendations on marketing, App Store preparation, branding, and user acquisition. The structured format prompted more analytical responses, confirming that framing and audience selection materially influence the quality of external validation.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Evidence</div>
+          <div class="evidence-grid">
+            <div class="evidence-media is-wide">
+              <!-- Attempt 2: presentation screenshot -->
+              <img src="assets/attempt2-presentation-slide.png" alt="Attempt 2 presentation screenshot">
+              <div class="evidence-caption">Presentation screenshot (shared deck)</div>
+            </div>
+            <div class="evidence-media">
+              <!-- Attempt 2: email evidence -->
+              <img src="assets/attempt2-email-evidence.png" alt="Attempt 2 professional feedback by email">
+              <div class="evidence-caption">Professional feedback via email</div>
+            </div>
+            <div class="evidence-media">
+              <!-- Attempt 2: WhatsApp evidence -->
+              <img src="assets/attempt2-whatsapp-evidence.png" alt="Attempt 2 professional feedback by WhatsApp">
+              <div class="evidence-caption">Professional feedback via WhatsApp</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-callout">The structured format prompted more analytical responses — contacts addressed execution gaps I had not yet articulated, including App Store readiness, medical credibility, and targeted user acquisition.</div>
+        <div class="app-context" style="margin-top:10px;">
+          <div class="app-context-title">Additional Expert Outreach</div>
+          <p class="app-context-text">I also spoke in person with Javier Muro (Personality &amp; Emotion for AI, IE), who emphasised the need for stronger medical verification given the app's neuroscientific basis. I subsequently emailed the Neuroanatomy Department at UAM, though no response was received. Prof. Muro referred me to Luciano — a fellow course professor with a neurology background — as a potential collaborator for the scientific validation process.</p>
+        </div>
+        <div class="takeaway-chip tk-2">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Structured framing raised feedback quality — strategic and execution gaps identified
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ATTEMPT 3 ── -->
+    <div class="attempt-card ac-3">
+      <div class="card-header">
+        <div class="card-header-band">
+          <div class="badge-num bn-3">3</div>
+          <div>
+            <div class="badge-label">Live Demo — Interactive Testing</div>
+            <div class="card-title">In-Person App Testing<br>with Student Participants</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Plan</div>
+          <div class="field-text">Move from mediated communication to direct observation: have participants interact with the app in real time following a brief live explanation, and collect feedback on usability, flow comprehension, and perceived value.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Action &amp; Message Sent</div>
+          <div class="field-text">Presented the problem and value proposition in person, then distributed the app via QR code for hands-on testing. Participants navigated independently while verbalising their reactions, enabling real-time observation of both comprehension and engagement.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Outcome</div>
+          <div class="field-text">Both participants navigated the flow without assistance and expressed genuine interest in the product concept. One participant (Rodrigo) indicated that the mapping between brain regions and their associated cognitive functions was insufficiently explained within the app. A second participant identified the visual design as lacking contrast and visual engagement. These findings validated the core interaction model while surfacing two specific design improvements.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-label"><span class="fl-dot"></span>Evidence</div>
+          <div class="evidence-grid">
+            <div class="evidence-media is-wide">
+              <!-- Attempt 3: in-person test evidence photo -->
+              <img src="assets/attempt3-live-photo-1.png" alt="Attempt 3 in-person testing photo with student feedback session">
+              <div class="evidence-caption">In-person testing session with student feedback</div>
+            </div>
+            <div class="evidence-media qr-box">
+              <!-- Attempt 3: app access QR evidence -->
+              <img class="evidence-img-contain" src="assets/attempt3-qr-evidence.png" alt="Attempt 3 QR code used to access the app during testing">
+              <div class="evidence-caption">QR used to access the app during live validation</div>
+            </div>
+            <div class="evidence-media">
+              <!-- Attempt 3: hands-on app testing evidence -->
+              <img src="assets/attempt3-live-photo-2.png" alt="Attempt 3 student testing the app on phone">
+              <div class="evidence-caption">Hands-on app testing during the session</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-callout">"The flow made sense once I tried it — but I didn't understand what each brain region was training until you explained it. That connection needs to be clearer inside the app."</div>
+        <div class="takeaway-chip tk-3">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Core flow validated through live use — semantic clarity and visual design require iteration
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /attempts-grid -->
+
+  <!-- ── FINAL REFLECTION ── -->
+  <section class="reflection-section">
+    <div style="position:relative; z-index:1;">
+      <div class="reflection-label">Final Reflection</div>
+      <div class="reflection-heading">Knowing how to build a product<br>and knowing how to communicate<br>its value are separate skills.</div>
+      <p class="reflection-body">
+        What surprised me most was not the feedback itself, but how much I had assumed. I had built something I believed was intuitive, and I genuinely could not see where the confusion came from — until I watched someone use it for the first time.
+      </p>
+      <div class="reflection-pullquote">
+        "The gap between what I know as the creator and what a user can independently infer turned out to be the real subject of this challenge."
+      </div>
+      <p class="reflection-body">
+        Reaching out was uncomfortable. Sharing something unfinished with professionals, professors, and strangers required a kind of exposure I had not anticipated. But each reaction — even the ones that stung — gave me something a solo building process never could: an honest external signal. This challenge pushed me to bridge the two areas I care most about, not just as an idea, but as something I had to defend and communicate to real people. That changed how I think about building.
+      </p>
+    </div>
+    <div class="reflection-traits">
+        <div class="r-trait">
+          <div class="r-trait-icon"><img src="assets/logo-main-transparent.png" alt=""></div>
+          <div class="r-trait-inner">
+            <div class="r-trait-name">Initiative</div>
+            <div class="r-trait-text">Bridging neuroscience and CS into a real, testable product — before it was ready</div>
+          </div>
+        </div>
+        <div class="r-trait">
+          <div class="r-trait-icon"><img src="assets/logo-main-transparent.png" alt=""></div>
+          <div class="r-trait-inner">
+            <div class="r-trait-name">Courage</div>
+            <div class="r-trait-text">Sharing something unfinished with strangers, professionals, and professors who would judge it</div>
+          </div>
+        </div>
+        <div class="r-trait">
+          <div class="r-trait-icon"><img src="assets/logo-main-transparent.png" alt=""></div>
+          <div class="r-trait-inner">
+            <div class="r-trait-name">Resilience</div>
+            <div class="r-trait-text">Continuing to reach out and improve despite gaps, unanswered emails, and unclear feedback</div>
+          </div>
+        </div>
+        <div class="r-trait">
+          <div class="r-trait-icon"><img src="assets/logo-main-transparent.png" alt=""></div>
+          <div class="r-trait-inner">
+            <div class="r-trait-name">Comfort with Uncertainty</div>
+            <div class="r-trait-text">Validating a concept that was still being defined — and learning to be okay with that</div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+</div><!-- /poster -->
+</body>
+</html>
